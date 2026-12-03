@@ -27,6 +27,7 @@ from .derivation import (
 from .term import Term
 from .parametrization import Parametrization
 from .solver import solve, SolveResult
+from .covariance import compute_covariance, CovarianceResult
 
 # Batch of independent problems
 from .batch_term import BatchTerm
