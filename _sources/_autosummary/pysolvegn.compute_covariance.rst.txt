@@ -1,0 +1,6 @@
+﻿pysolvegn.compute\_covariance
+=============================
+
+.. currentmodule:: pysolvegn
+
+.. autofunction:: compute_covariance

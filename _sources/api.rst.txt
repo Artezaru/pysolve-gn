@@ -92,6 +92,19 @@ the conditioning of the problem.
    perform_Lcurve_analysis
    study_optimization
 
+Covariance of the solution
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The covariance of the parameters at the solution, from the noise of the residuals of the
+measures (the noisy terms) propagated through all the terms (a regularization reduces it):
+:math:`\mathbf{H}^{-1} \mathbf{M} \mathbf{H}^{-1}`, full or by blocks.
+
+.. autosummary::
+   :toctree: _autosummary
+
+   compute_covariance
+   CovarianceResult
+
 
 Batch of independent problems
 -----------------------------
