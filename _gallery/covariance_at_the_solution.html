@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Covariance of the solution (curve fitting) &#8212; pysolvegn 2.3.0 documentation</title>
+    <title>Covariance of the solution (curve fitting) &#8212; pysolvegn 2.4.0 documentation</title>
   
   
   
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -38,12 +38,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c3c8ae58"></script>
+    <script src="../_static/documentation_options.js?v=4d935f96"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -55,7 +55,7 @@
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Robust fitting with and without line search" href="line_search_soft_l1.html" />
+    <link rel="next" title="Evaluate the system seen by the solver" href="evaluate_the_system.html" />
     <link rel="prev" title="Adding regularization (curve fitting)" href="adding_regularization.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -128,7 +128,7 @@
   
   
   
-    <p class="title logo__title">pysolvegn 2.3.0 documentation</p>
+    <p class="title logo__title">pysolvegn 2.4.0 documentation</p>
   
 </a></div>
     
@@ -324,6 +324,7 @@
 <li class="toctree-l1"><a class="reference internal" href="study_optimization.html">Study of camera calibration optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="adding_regularization.html">Adding regularization (curve fitting)</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Covariance of the solution (curve fitting)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluate_the_system.html">Evaluate the system seen by the solver</a></li>
 <li class="toctree-l1"><a class="reference internal" href="line_search_soft_l1.html">Robust fitting with and without line search</a></li>
 <li class="toctree-l1"><a class="reference internal" href="affine_parametrization.html">Camera calibration with affine parametrization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="batch_undistortion.html">Undistortion of image points with a batch solver</a></li>
@@ -439,7 +440,7 @@ standard deviation <span class="math notranslate nohighlight">\(\sigma = 0.3\)</
 </span><span class="n">params</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">data_term</span><span class="p">(</span><span class="n">y_data</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Fitted parameters:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">params</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Fitted parameters: [2.46491134 0.50399687]
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Fitted parameters: [2.464911 0.503997]
 </pre></div>
 </div>
 </section>
@@ -456,8 +457,8 @@ standard deviation <span class="math notranslate nohighlight">\(\sigma = 0.3\)</
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Standard deviations, estimated noise:</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><a class="sphx-glr-backref-module-pysolvegn sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_autosummary/pysolvegn.CovarianceResult.html#pysolvegn.CovarianceResult" title="pysolvegn.CovarianceResult"><span class="n">estimated</span></a><span class="o">.</span><span class="n">covariance</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Estimated noise: s = 0.251 (true 0.3)
-Standard deviations, known noise    : [0.06824239 0.01195173]
-Standard deviations, estimated noise: [0.05707842 0.00999651]
+Standard deviations, known noise    : [0.068242 0.011952]
+Standard deviations, estimated noise: [0.057078 0.009997]
 </pre></div>
 </div>
 <p>With 30 residuals, the estimated noise is itself uncertain (about
@@ -490,7 +491,7 @@ covariance is a linearization at the solution: it is valid for a small noise.</p
 </span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_covariance_at_the_solution_001.png" srcset="../_images/sphx_glr_covariance_at_the_solution_001.png" alt="covariance at the solution" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Standard deviations, Monte-Carlo    : [0.06527987 0.01114363]
+<img src="../_images/sphx_glr_covariance_at_the_solution_001.png" srcset="../_images/sphx_glr_covariance_at_the_solution_001.png" alt="covariance at the solution" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Standard deviations, Monte-Carlo    : [0.06528  0.011144]
 </pre></div>
 </div>
 <p>The parameters <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span> are strongly correlated (thin, tilted ellipse): a
@@ -520,8 +521,8 @@ noisy. The covariance is reduced (and the solution is biased towards the prior).
 </span><span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_covariance_at_the_solution_002.png" srcset="../_images/sphx_glr_covariance_at_the_solution_002.png" alt="covariance at the solution" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Standard deviations, with the prior : [0.02450057 0.00471202]
-Standard deviations, Monte-Carlo    : [0.02472668 0.00465305]
+<img src="../_images/sphx_glr_covariance_at_the_solution_002.png" srcset="../_images/sphx_glr_covariance_at_the_solution_002.png" alt="covariance at the solution" class = "sphx-glr-single-img"/><div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Standard deviations, with the prior : [0.024501 0.004712]
+Standard deviations, Monte-Carlo    : [0.024727 0.004653]
 </pre></div>
 </div>
 <div class="admonition important">
@@ -548,9 +549,9 @@ covariance is <span class="math notranslate nohighlight">\(\mathbf{H}^{-1} \math
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Standard deviations, average variance     :</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><a class="sphx-glr-backref-module-pysolvegn sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_autosummary/pysolvegn.CovarianceResult.html#pysolvegn.CovarianceResult" title="pysolvegn.CovarianceResult"><span class="n">average</span></a><span class="o">.</span><span class="n">covariance</span><span class="p">)</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">Standard deviations, Monte-Carlo          :</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">samples_hetero</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Standard deviations, per-residual variances: [0.11373833 0.02431701]
-Standard deviations, average variance     : [0.13927256 0.02371276]
-Standard deviations, Monte-Carlo          : [0.11326932 0.02457938]
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Standard deviations, per-residual variances: [0.113738 0.024317]
+Standard deviations, average variance     : [0.139273 0.023713]
+Standard deviations, Monte-Carlo          : [0.113269 0.024579]
 </pre></div>
 </div>
 <div class="admonition note">
@@ -559,7 +560,7 @@ Standard deviations, Monte-Carlo          : [0.11326932 0.02457938]
 <span class="math notranslate nohighlight">\(3 \times 3\)</span> covariance of each point: <code class="docutils literal notranslate"><span class="pre">blocks=[[0,</span> <span class="pre">1,</span> <span class="pre">2],</span> <span class="pre">[3,</span> <span class="pre">4,</span> <span class="pre">5],</span> <span class="pre">...]</span></code>.
 Each column of the covariance costs two solves with the factorized Hessian.</p>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 3.195 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.730 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-docs-source-gallery-covariance-at-the-solution-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/8e6a2f834929b6369387213c5016f60f/covariance_at_the_solution.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">covariance_at_the_solution.ipynb</span></code></a></p>
@@ -595,11 +596,11 @@ Each column of the covariance costs two solves with the factorized Hessian.</p>
       </div>
     </a>
     <a class="right-next"
-       href="line_search_soft_l1.html"
+       href="evaluate_the_system.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Robust fitting with and without line search</p>
+        <p class="prev-next-title">Evaluate the system seen by the solver</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -651,8 +652,8 @@ Each column of the covariance costs two solves with the factorized Hessian.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -685,7 +686,7 @@ Each column of the covariance costs two solves with the factorized Hessian.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

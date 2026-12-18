@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Undistortion of image points with a batch solver &#8212; pysolvegn 2.3.0 documentation</title>
+    <title>Undistortion of image points with a batch solver &#8212; pysolvegn 2.4.0 documentation</title>
   
   
   
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -38,12 +38,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c3c8ae58"></script>
+    <script src="../_static/documentation_options.js?v=4d935f96"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -127,7 +127,7 @@
   
   
   
-    <p class="title logo__title">pysolvegn 2.3.0 documentation</p>
+    <p class="title logo__title">pysolvegn 2.4.0 documentation</p>
   
 </a></div>
     
@@ -323,6 +323,7 @@
 <li class="toctree-l1"><a class="reference internal" href="study_optimization.html">Study of camera calibration optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="adding_regularization.html">Adding regularization (curve fitting)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="covariance_at_the_solution.html">Covariance of the solution (curve fitting)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluate_the_system.html">Evaluate the system seen by the solver</a></li>
 <li class="toctree-l1"><a class="reference internal" href="line_search_soft_l1.html">Robust fitting with and without line search</a></li>
 <li class="toctree-l1"><a class="reference internal" href="affine_parametrization.html">Camera calibration with affine parametrization</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Undistortion of image points with a batch solver</a></li>
@@ -679,20 +680,20 @@ Optimality: ||g||
 All the values are averaged over the N problems in processing.
 
 Iteration   N processing   Total time (s)      Cost C            ΔC           ||Δp||_2         ||g||_∞
-    0           3621          9.419e-04       2.885e+02                                       1.165e+04
-    1           3620          2.944e-03       1.384e-01      -2.884e+02       2.678e-02       1.628e+02
-    2           3620          4.910e-03       1.626e-07      -1.384e-01       4.472e-04       9.349e-02
-    3           3434          7.028e-03       1.376e-18      -1.715e-07       3.073e-07       1.222e-07
-    4           1315          8.292e-03       4.965e-27      -3.594e-18       1.114e-12       4.282e-11
-    5            39           8.744e-03       2.693e-27      -2.404e-26       3.692e-16       2.215e-11
+    0           3621          7.798e-04       2.885e+02                                       1.165e+04
+    1           3620          2.570e-03       1.384e-01      -2.884e+02       2.678e-02       1.628e+02
+    2           3620          4.271e-03       1.626e-07      -1.384e-01       4.472e-04       9.349e-02
+    3           3434          6.045e-03       1.376e-18      -1.715e-07       3.073e-07       1.222e-07
+    4           1315          7.158e-03       4.921e-27      -3.594e-18       1.114e-12       4.256e-11
+    5            39           7.570e-03       2.693e-27      -2.404e-26       3.692e-16       2.215e-11
 3621/3621 problems converged.
-[gtol] 3501 problem(s).
+[gtol] 3503 problem(s).
 [xtol] 1441 problem(s).
 
 Converged points: 3621 / 3621
 Iterations per point: min 0 - max 5
 Max error on the normalized coordinates: 5.551115123125783e-16
-Batch solver time: 0.009 s
+Batch solver time: 0.008 s
 </pre></div>
 </div>
 </section>
@@ -727,8 +728,8 @@ problems in processing with a single call of the residual and Jacobian functions
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Estimated loop time for </span><span class="si">{</span><span class="n">n_points</span><span class="si">}</span><span class="s2"> points : </span><span class="si">{</span><span class="n">loop_time</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n_points</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">n_loop</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Same result as the single solver: True
-Loop time for 200 points : 0.072 s
-Estimated loop time for 3621 points : 1.302 s
+Loop time for 200 points : 0.056 s
+Estimated loop time for 3621 points : 1.020 s
 </pre></div>
 </div>
 </section>
@@ -803,7 +804,7 @@ displayed in pixels with an ideal pinhole camera (<span class="math notranslate 
 </span><span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../_images/sphx_glr_batch_undistortion_001.png" srcset="../_images/sphx_glr_batch_undistortion_001.png" alt="Undistortion of the image points, Error on the recovered normalized coordinates" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.274 seconds)</p>
+<img src="../_images/sphx_glr_batch_undistortion_001.png" srcset="../_images/sphx_glr_batch_undistortion_001.png" alt="Undistortion of the image points, Error on the recovered normalized coordinates" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.242 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-docs-source-gallery-batch-undistortion-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/7557b70b5463cde20f343a9be6d8351b/batch_undistortion.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">batch_undistortion.ipynb</span></code></a></p>
@@ -890,8 +891,8 @@ displayed in pixels with an ideal pinhole camera (<span class="math notranslate 
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -924,7 +925,7 @@ displayed in pixels with an ideal pinhole camera (<span class="math notranslate 
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

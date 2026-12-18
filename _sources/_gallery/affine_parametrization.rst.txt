@@ -474,19 +474,20 @@ The fixed values ``cx`` and ``cy`` are not included in ``p0``.
     Optimality: ||g|| 
 
     Iteration  Total time (s)      Cost C            ΔC           ||Δp||_2         ||g||_∞    
-        0         5.006e-04       1.820e+04                                       3.531e+05   
-        1         1.032e-03       4.645e+02      -1.773e+04       5.036e+01       7.587e+04   
-        2         1.524e-03       4.029e+01      -4.242e+02       1.331e-02       3.132e-07   
-        3         2.062e-03       4.029e+01       1.918e-13       1.039e-09       8.109e-08   
+        0         4.658e-04       1.820e+04                                       3.531e+05   
+        1         9.485e-04       4.645e+02      -1.773e+04       5.036e+01       7.587e+04   
+        2         1.353e-03       4.029e+01      -4.242e+02       1.331e-02       1.503e-06   
+        3         1.734e-03       4.029e+01      -3.055e-13       2.793e-09       7.220e-08   
+    [ftol] Convergence achieved: 0 <= F_previous - F < ftol * F with ftol = 1e-08.
     [xtol] Convergence achieved: ||Δp|| < xtol * (xtol + ||p||) with xtol = 1e-08.
     Success: True
     Optimized parameters:
-    f  = 850.3566322835295
-    k1 = -0.20312555484697203
-    k2 = 0.056734561422857745
-    p1 = 0.001039254348121092
-    p2 = -0.0019782580972987343
-    k3 = -0.014498261306148832
+    f  = 850.3566322839503
+    k1 = -0.20312555485164285
+    k2 = 0.05673456143526493
+    p1 = 0.001039254348121009
+    p2 = -0.00197825809729792
+    k3 = -0.014498261315611544
 
 
 
@@ -538,15 +539,15 @@ They are also directly available in ``result.term_parameters``.
 
 
     Complete camera parameters:
-    fx = 850.3566322835295
-    fy = 850.3566322835295
+    fx = 850.3566322839503
+    fy = 850.3566322839503
     cx = 640.0
     cy = 480.0
-    k1 = -0.20312555484697203
-    k2 = 0.056734561422857745
-    p1 = 0.001039254348121092
-    p2 = -0.0019782580972987343
-    k3 = -0.014498261306148832
+    k1 = -0.20312555485164285
+    k2 = 0.05673456143526493
+    p1 = 0.001039254348121009
+    p2 = -0.00197825809729792
+    k3 = -0.014498261315611544
 
 
 
@@ -700,7 +701,7 @@ Visualize the calibration result
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.071 seconds)
+   **Total running time of the script:** (0 minutes 0.057 seconds)
 
 
 .. _sphx_glr_download_.._.._docs_source__gallery_affine_parametrization.py:

@@ -85,7 +85,7 @@ standard deviation :math:`\sigma = 0.3`.
 
  .. code-block:: none
 
-    Fitted parameters: [2.46491134 0.50399687]
+    Fitted parameters: [2.464911 0.503997]
 
 
 
@@ -120,8 +120,8 @@ The data term is the measure: it is the **noisy term** (index 0). Its noise is e
  .. code-block:: none
 
     Estimated noise: s = 0.251 (true 0.3)
-    Standard deviations, known noise    : [0.06824239 0.01195173]
-    Standard deviations, estimated noise: [0.05707842 0.00999651]
+    Standard deviations, known noise    : [0.068242 0.011952]
+    Standard deviations, estimated noise: [0.057078 0.009997]
 
 
 
@@ -179,7 +179,7 @@ covariance is a linearization at the solution: it is valid for a small noise.
 
  .. code-block:: none
 
-    Standard deviations, Monte-Carlo    : [0.06527987 0.01114363]
+    Standard deviations, Monte-Carlo    : [0.06528  0.011144]
 
 
 
@@ -233,8 +233,8 @@ noisy. The covariance is reduced (and the solution is biased towards the prior).
 
  .. code-block:: none
 
-    Standard deviations, with the prior : [0.02450057 0.00471202]
-    Standard deviations, Monte-Carlo    : [0.02472668 0.00465305]
+    Standard deviations, with the prior : [0.024501 0.004712]
+    Standard deviations, Monte-Carlo    : [0.024727 0.004653]
 
 
 
@@ -279,9 +279,9 @@ covariance is :math:`\mathbf{H}^{-1} \mathbf{J}^T \text{diag}(\sigma_j^2) \mathb
 
  .. code-block:: none
 
-    Standard deviations, per-residual variances: [0.11373833 0.02431701]
-    Standard deviations, average variance     : [0.13927256 0.02371276]
-    Standard deviations, Monte-Carlo          : [0.11326932 0.02457938]
+    Standard deviations, per-residual variances: [0.113738 0.024317]
+    Standard deviations, average variance     : [0.139273 0.023713]
+    Standard deviations, Monte-Carlo          : [0.113269 0.024579]
 
 
 
@@ -297,7 +297,7 @@ covariance is :math:`\mathbf{H}^{-1} \mathbf{J}^T \text{diag}(\sigma_j^2) \mathb
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 3.195 seconds)
+   **Total running time of the script:** (0 minutes 1.730 seconds)
 
 
 .. _sphx_glr_download_.._.._docs_source__gallery_covariance_at_the_solution.py:

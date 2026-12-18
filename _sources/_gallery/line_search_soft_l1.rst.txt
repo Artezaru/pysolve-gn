@@ -188,11 +188,11 @@ warnings of this run.
  .. code-block:: none
 
     --- Pure Gauss-Newton
-    success    : False
-    message    : [max_iteration] Maximum number of iterations reached: 50.
-    iterations : 50 (0 rejected trial steps)
-    parameters : [-2.940619e-36  3.222747e+01] (true: [2.5 0.5])
-    cost       : 1.21762e+06
+    success    : True
+    message    : [xtol] Convergence achieved: ||Δp|| < xtol * (xtol + ||p||) with xtol = 1e-12.
+    iterations : 3 (0 rejected trial steps)
+    parameters : [1.046577e-23 2.264349e+01] (true: [2.5 0.5])
+    cost       : 1.72868e+06
     --- With line search
     success    : True
     message    : [ftol] Convergence achieved: 0 <= F_previous - F < ftol * F with ftol = 1e-12.
@@ -355,7 +355,7 @@ Levenberg-Marquardt (``damping="lm-diag"``) as a reference.
  .. code-block:: none
 
     Method                  success=True   good fit   median iterations
-    Pure Gauss-Newton               5/40       0/40                   -
+    Pure Gauss-Newton               7/40       0/40                   -
     With line search               40/40      40/40                   8
     Levenberg-Marquardt            40/40      40/40                   9
 
@@ -365,7 +365,7 @@ Levenberg-Marquardt (``damping="lm-diag"``) as a reference.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.405 seconds)
+   **Total running time of the script:** (0 minutes 0.305 seconds)
 
 
 .. _sphx_glr_download_.._.._docs_source__gallery_line_search_soft_l1.py:

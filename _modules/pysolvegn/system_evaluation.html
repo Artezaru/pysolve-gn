@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pysolvegn.system_evaluation &#8212; pysolvegn 2.4.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../_static/documentation_options.js?v=4d935f96"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/pysolvegn/system_evaluation';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">pysolvegn 2.4.0 documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../math.html">
+    Mathematical Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Usage
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../math.html">
+    Mathematical Background
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api.html">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Usage
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">pysolvegn.system_evaluation</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for pysolvegn.system_evaluation</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">pysolve-gn - Robust Gauss-Newton Least Squares Solver.</span>
+<span class="sd">Copyright (C) 2026 Artezaru, artezaru.github@proton.me</span>
+
+<span class="sd">This program is free software: you can redistribute it and/or modify</span>
+<span class="sd">it under the terms of the GNU General Public License as published by</span>
+<span class="sd">the Free Software Foundation, either version 3 of the License, or</span>
+<span class="sd">(at your option) any later version.</span>
+
+<span class="sd">This program is distributed in the hope that it will be useful,</span>
+<span class="sd">but WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="sd">MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the</span>
+<span class="sd">GNU General Public License for more details.</span>
+
+<span class="sd">You should have received a copy of the GNU General Public License</span>
+<span class="sd">along with this program.  If not, see &lt;https://www.gnu.org/licenses/&gt;.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Union</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.sparse</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.evaluation</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">_compute_jacobian_P</span><span class="p">,</span>
+    <span class="n">_compute_rhos</span><span class="p">,</span>
+    <span class="n">_compute_term_cost</span><span class="p">,</span>
+    <span class="n">_compute_term_parameters</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.loss_functions</span><span class="w"> </span><span class="kn">import</span> <span class="n">_build_tilde_R_and_tilde_J</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.parametrization</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parametrization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.solver_common</span><span class="w"> </span><span class="kn">import</span> <span class="n">_check_shape</span><span class="p">,</span> <span class="n">_validate_terms</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.term</span><span class="w"> </span><span class="kn">import</span> <span class="n">Term</span>
+
+
+<span class="n">_VALID_OPERATORS</span> <span class="o">=</span> <span class="s2">"rJgHc"</span>
+
+
+<div class="viewcode-block" id="SystemEvaluation">
+<a class="viewcode-back" href="../../_autosummary/pysolvegn.SystemEvaluation.html#pysolvegn.SystemEvaluation">[docs]</a>
+<span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SystemEvaluation</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
+<span class="sd">    Quantities of a weighted sum of terms evaluated by :func:`evaluate` at given input</span>
+<span class="sd">    parameters :math:`\mathbf{p}_{in}`.</span>
+
+<span class="sd">    Every quantity that was not requested in ``operators`` is None.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    residuals: Optional[numpy.ndarray]</span>
+<span class="sd">        The stacked weighted robust residuals</span>
+<span class="sd">        :math:`\mathbf{r} = [\sqrt{w_1} \tilde{\mathbf{r}}_1, \dots, \sqrt{w_n} \tilde{\mathbf{r}}_n]`</span>
+<span class="sd">        with shape ``(n_r,)``, where ``n_r`` is the total number of residuals of the terms.</span>
+
+<span class="sd">    jacobian: Optional[Union[numpy.ndarray, scipy.sparse.csr_matrix]]</span>
+<span class="sd">        The stacked weighted robust Jacobians</span>
+<span class="sd">        :math:`\mathbf{J} = [\sqrt{w_1} \tilde{\mathbf{J}}_1 \mathbf{J}_P, \dots]` with</span>
+<span class="sd">        respect to :math:`\mathbf{p}_{in}`, with shape ``(n_r, n_in)``. Sparse (CSR) if at</span>
+<span class="sd">        least one term or the parametrization returns a sparse matrix, dense otherwise.</span>
+
+<span class="sd">    gradient: Optional[numpy.ndarray]</span>
+<span class="sd">        The second term :math:`\mathbf{g} = \sum_i w_i \mathbf{g}_i` with respect to</span>
+<span class="sd">        :math:`\mathbf{p}_{in}`, with shape ``(n_in,)`` (the same vector as the solver).</span>
+
+<span class="sd">    hessian: Optional[Union[numpy.ndarray, scipy.sparse.spmatrix]]</span>
+<span class="sd">        The Gauss-Newton Hessian :math:`\mathbf{H} = \sum_i w_i \mathbf{H}_i` with</span>
+<span class="sd">        respect to :math:`\mathbf{p}_{in}`, with shape ``(n_in, n_in)``.</span>
+
+<span class="sd">    cost: Optional[float]</span>
+<span class="sd">        The total cost :math:`C = \sum_i w_i c_i`.</span>
+
+<span class="sd">    term_parameters: numpy.ndarray</span>
+<span class="sd">        The output parameters :math:`\mathbf{p}_{out} = P(\mathbf{p}_{in})` given to the</span>
+<span class="sd">        terms (always computed).</span>
+
+<span class="sd">    term_residuals: Optional[List[Optional[numpy.ndarray]]]</span>
+<span class="sd">        The raw residuals :math:`\mathbf{r}_i(\mathbf{p}_{out})` of each term, without</span>
+<span class="sd">        weight nor loss (None for ``gH`` terms). Given if ``"r"`` or ``"J"`` is requested.</span>
+
+<span class="sd">    term_jacobians: Optional[List[Optional[Union[numpy.ndarray, scipy.sparse.spmatrix]]]]</span>
+<span class="sd">        The raw Jacobians :math:`\partial \mathbf{r}_i / \partial \mathbf{p}_{out}` of each</span>
+<span class="sd">        term, without weight, loss nor parametrization (None for ``gH`` terms). Given if</span>
+<span class="sd">        ``"J"`` is requested.</span>
+
+<span class="sd">    term_costs: Optional[List[float]]</span>
+<span class="sd">        The cost :math:`c_i` of each term, without weight. Given if ``"c"`` is requested.</span>
+<span class="sd">    """</span>
+
+    <span class="n">residuals</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
+    <span class="n">jacobian</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">]]</span>
+    <span class="n">gradient</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span>
+    <span class="n">hessian</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">]]</span>
+    <span class="n">cost</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+    <span class="n">term_parameters</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="n">term_residuals</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]]</span>
+    <span class="n">term_jacobians</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">]]]]</span>
+    <span class="n">term_costs</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_validate_operators</span><span class="p">(</span><span class="n">operators</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
+<span class="sd">    Check that ``operators`` is a non-empty string of distinct characters among</span>
+<span class="sd">    ``"rJgHc"``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">operators</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"operators must be a string, got </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">operators</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">operators</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"operators cannot be empty. Use characters among '</span><span class="si">{</span><span class="n">_VALID_OPERATORS</span><span class="si">}</span><span class="s2">'."</span><span class="p">)</span>
+    <span class="n">unknown</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">operators</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">_VALID_OPERATORS</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Unknown operators </span><span class="si">{</span><span class="n">unknown</span><span class="si">}</span><span class="s2">. Valid operators are the characters of '</span><span class="si">{</span><span class="n">_VALID_OPERATORS</span><span class="si">}</span><span class="s2">'."</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">operators</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">operators</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"operators cannot contain duplicated characters, got '</span><span class="si">{</span><span class="n">operators</span><span class="si">}</span><span class="s2">'."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">operators</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_stack</span><span class="p">(</span><span class="n">blocks</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">]]):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
+<span class="sd">    Stack row blocks: CSR if at least one block is sparse, dense otherwise.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">block</span><span class="p">)</span> <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span>
+            <span class="p">[</span><span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">(</span><span class="n">block</span><span class="p">)</span> <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">blocks</span><span class="p">],</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"csr"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">numpy</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">blocks</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="evaluate">
+<a class="viewcode-back" href="../../_autosummary/pysolvegn.evaluate.html#pysolvegn.evaluate">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">(</span>
+    <span class="n">terms</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Term</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Term</span><span class="p">]],</span>
+    <span class="n">parameters</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+    <span class="n">operators</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"rJgHc"</span><span class="p">,</span>
+    <span class="o">*</span><span class="p">,</span>
+    <span class="n">parametrization</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Parametrization</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SystemEvaluation</span><span class="p">:</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
+<span class="sd">    Evaluate the quantities of the weighted sum of terms at given input parameters</span>
+<span class="sd">    :math:`\mathbf{p}_{in}`, exactly as the solver sees them.</span>
+
+<span class="sd">    The terms are evaluated at :math:`\mathbf{p}_{out} = P(\mathbf{p}_{in})` (identity if</span>
+<span class="sd">    no parametrization is given), and the quantities are given with respect to</span>
+<span class="sd">    :math:`\mathbf{p}_{in}` (chain rule of the parametrization). Each requested quantity</span>
+<span class="sd">    is selected by one character of ``operators``:</span>
+
+<span class="sd">    - ``"r"``: the stacked weighted robust residuals</span>
+<span class="sd">      :math:`\mathbf{r} = [\sqrt{w_i} \tilde{\mathbf{r}}_i]_i`,</span>
+<span class="sd">    - ``"J"``: the stacked weighted robust Jacobians</span>
+<span class="sd">      :math:`\mathbf{J} = [\sqrt{w_i} \tilde{\mathbf{J}}_i \mathbf{J}_P]_i`,</span>
+<span class="sd">    - ``"g"``: the second term :math:`\mathbf{g} = \sum_i w_i \mathbf{g}_i`,</span>
+<span class="sd">    - ``"H"``: the Gauss-Newton Hessian :math:`\mathbf{H} = \sum_i w_i \mathbf{H}_i`,</span>
+<span class="sd">    - ``"c"``: the total cost :math:`C = \sum_i w_i c_i`.</span>
+
+<span class="sd">    where :math:`\tilde{\mathbf{r}}_i` and :math:`\tilde{\mathbf{J}}_i` are the robust</span>
+<span class="sd">    residuals and Jacobian of the term :math:`i` (equal to the raw ones for the</span>
+<span class="sd">    ``"linear"`` loss). The quantities are consistent with each other and with</span>
+<span class="sd">    :func:`solve`:</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        \mathbf{J}^T \mathbf{r} = \mathbf{g}</span>
+<span class="sd">        \qquad</span>
+<span class="sd">        \mathbf{J}^T \mathbf{J} = \mathbf{H}</span>
+
+<span class="sd">    For ``rJ`` terms without ``cost_func`` and with the ``"linear"`` loss,</span>
+<span class="sd">    :math:`C = \frac{1}{2} \|\mathbf{r}\|^2` and :math:`\mathbf{g}` is the gradient of</span>
+<span class="sd">    :math:`C`. With a robust loss, :math:`\mathbf{g}` is still the exact gradient of</span>
+<span class="sd">    :math:`C = \sum_i w_i \frac{1}{2} \sum_j \rho(r_{ij}^2)` but :math:`C \neq \frac{1}{2} \|\mathbf{r}\|^2`.</span>
+
+<span class="sd">    Each term is evaluated once, whatever the requested operators: the residual and</span>
+<span class="sd">    Jacobian functions of a ``rJ`` term are called only if one of ``"rJgH"`` is</span>
+<span class="sd">    requested (the residual function alone if only ``"r"`` or ``"c"`` is requested).</span>
+
+<span class="sd">    .. note::</span>
+
+<span class="sd">        Only :class:`Term` objects are supported (not :class:`BatchTerm`).</span>
+
+<span class="sd">    .. warning::</span>
+
+<span class="sd">        ``"r"`` and ``"J"`` are only defined for ``rJ`` terms: a ``ValueError`` is raised</span>
+<span class="sd">        if they are requested and one of the terms is a ``gH`` term. ``"g"``, ``"H"`` and</span>
+<span class="sd">        ``"c"`` accept both types.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    terms: Union[Term, Sequence[Term]]</span>
+<span class="sd">        The term or the non-empty sequence of terms of the least squares problem.</span>
+
+<span class="sd">    parameters: numpy.ndarray</span>
+<span class="sd">        The input parameters :math:`\mathbf{p}_{in}` with shape ``(n_in,)``. Must be</span>
+<span class="sd">        finite.</span>
+
+<span class="sd">    operators: str, optional</span>
+<span class="sd">        The requested quantities, as a non-empty string of distinct characters among</span>
+<span class="sd">        ``"rJgHc"`` (any order). Default is ``"rJgHc"`` (all of them).</span>
+
+<span class="sd">    parametrization: Optional[Parametrization], optional</span>
+<span class="sd">        The parametrization :math:`\mathbf{p}_{out} = P(\mathbf{p}_{in})`, as given to</span>
+<span class="sd">        :func:`solve`. Default is None (identity).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    SystemEvaluation</span>
+<span class="sd">        The requested quantities (None for the ones not requested), with the output</span>
+<span class="sd">        parameters and the raw quantities of each term.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If ``terms``, ``operators`` or ``parametrization`` has a wrong type.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``parameters`` is not a finite 1D array, if the parametrization gives non</span>
+<span class="sd">        finite output parameters, if ``operators`` is invalid, if ``"r"`` or ``"J"`` is</span>
+<span class="sd">        requested with a ``gH`` term, or if a term returns a quantity with a wrong</span>
+<span class="sd">        shape.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    .. code-block:: python</span>
+
+<span class="sd">        from pysolvegn import Term, evaluate</span>
+
+<span class="sd">        data = Term.from_rJ(r_func, J_func, loss="cauchy")</span>
+<span class="sd">        regularization = Term.from_gH(g_func, H_func, weight=1e-2)</span>
+
+<span class="sd">        system = evaluate([data, regularization], p, "gHc")</span>
+<span class="sd">        system.gradient, system.hessian, system.cost</span>
+
+<span class="sd">        stacked = evaluate(data, p, "rJ")</span>
+<span class="sd">        stacked.jacobian.T @ stacked.residuals  # == evaluate(data, p, "g").gradient</span>
+
+<span class="sd">    """</span>
+    <span class="c1"># Inputs</span>
+    <span class="n">terms</span> <span class="o">=</span> <span class="n">_validate_terms</span><span class="p">(</span><span class="n">terms</span><span class="p">,</span> <span class="n">Term</span><span class="p">)</span>
+    <span class="n">parameters</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">parameters</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">parameters</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"parameters must be a 1D array, got </span><span class="si">{</span><span class="n">parameters</span><span class="o">.</span><span class="n">ndim</span><span class="si">}</span><span class="s2"> dimensions."</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">numpy</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">parameters</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"parameters must contain only finite values."</span><span class="p">)</span>
+    <span class="n">operators</span> <span class="o">=</span> <span class="n">_validate_operators</span><span class="p">(</span><span class="n">operators</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">parametrization</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">parametrization</span><span class="p">,</span> <span class="n">Parametrization</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"parametrization must be an instance of the Parametrization class."</span><span class="p">)</span>
+
+    <span class="n">want_r</span> <span class="o">=</span> <span class="s2">"r"</span> <span class="ow">in</span> <span class="n">operators</span>
+    <span class="n">want_J</span> <span class="o">=</span> <span class="s2">"J"</span> <span class="ow">in</span> <span class="n">operators</span>
+    <span class="n">want_g</span> <span class="o">=</span> <span class="s2">"g"</span> <span class="ow">in</span> <span class="n">operators</span>
+    <span class="n">want_H</span> <span class="o">=</span> <span class="s2">"H"</span> <span class="ow">in</span> <span class="n">operators</span>
+    <span class="n">want_c</span> <span class="o">=</span> <span class="s2">"c"</span> <span class="ow">in</span> <span class="n">operators</span>
+    <span class="k">if</span> <span class="n">want_r</span> <span class="ow">or</span> <span class="n">want_J</span><span class="p">:</span>
+        <span class="n">gH_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">index</span> <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">term</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">terms</span><span class="p">)</span> <span class="k">if</span> <span class="n">term</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"gH"</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">gH_indices</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"The stacked residuals 'r' and Jacobian 'J' are only defined for 'rJ' terms, "</span>
+                <span class="sa">f</span><span class="s2">"but the terms </span><span class="si">{</span><span class="n">gH_indices</span><span class="si">}</span><span class="s2"> are 'gH' terms. Request only 'gHc' for them."</span>
+            <span class="p">)</span>
+
+    <span class="c1"># Parameters given to the terms and chain rule</span>
+    <span class="n">term_parameters</span> <span class="o">=</span> <span class="n">_compute_term_parameters</span><span class="p">(</span><span class="n">parametrization</span><span class="p">,</span> <span class="n">parameters</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">numpy</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">term_parameters</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"The parametrization gives non finite output parameters."</span><span class="p">)</span>
+    <span class="n">n_out</span> <span class="o">=</span> <span class="n">term_parameters</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">need_jacobians</span> <span class="o">=</span> <span class="n">want_J</span> <span class="ow">or</span> <span class="n">want_g</span> <span class="ow">or</span> <span class="n">want_H</span>
+    <span class="n">jacobian_P</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">_compute_jacobian_P</span><span class="p">(</span><span class="n">parametrization</span><span class="p">,</span> <span class="n">parameters</span><span class="p">,</span> <span class="n">n_out</span><span class="p">)</span> <span class="k">if</span> <span class="n">need_jacobians</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="p">)</span>
+
+    <span class="n">stacked_residuals</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">stacked_jacobians</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">term_residuals</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">term_jacobians</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">spmatrix</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">term_costs</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">hessian</span> <span class="o">=</span> <span class="mf">0.0</span>
+    <span class="n">gradient</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">term</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">terms</span><span class="p">):</span>
+        <span class="n">weight</span> <span class="o">=</span> <span class="n">term</span><span class="o">.</span><span class="n">weight</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">J</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">rho</span> <span class="o">=</span> <span class="kc">None</span>
+
+        <span class="k">if</span> <span class="n">term</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"rJ"</span><span class="p">:</span>
+            <span class="c1"># Residuals: needed by every operator except a 'c' given by a cost_func</span>
+            <span class="k">if</span> <span class="n">want_r</span> <span class="ow">or</span> <span class="n">need_jacobians</span> <span class="ow">or</span> <span class="p">(</span><span class="n">want_c</span> <span class="ow">and</span> <span class="n">term</span><span class="o">.</span><span class="n">c_func</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+                <span class="n">r</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">term</span><span class="o">.</span><span class="n">r_func</span><span class="p">(</span><span class="n">term_parameters</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">r</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">"The residual function of the term </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2"> must return a 1D array, got shape </span><span class="si">{</span><span class="n">r</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">."</span>
+                    <span class="p">)</span>
+                <span class="n">rho</span><span class="p">,</span> <span class="n">rho_prime</span><span class="p">,</span> <span class="n">rho_double_prime</span> <span class="o">=</span> <span class="n">_compute_rhos</span><span class="p">(</span><span class="n">term</span><span class="p">,</span> <span class="n">r</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="n">need_jacobians</span><span class="p">:</span>
+                <span class="n">J</span> <span class="o">=</span> <span class="n">term</span><span class="o">.</span><span class="n">J_func</span><span class="p">(</span><span class="n">term_parameters</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">J</span><span class="p">):</span>
+                    <span class="n">J</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">J</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+                <span class="n">_check_shape</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The Jacobian of the term </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">n_out</span><span class="p">))</span>
+
+            <span class="k">if</span> <span class="n">want_r</span> <span class="ow">or</span> <span class="n">need_jacobians</span><span class="p">:</span>
+                <span class="c1"># Robust loss: r~, J~ (the residuals alone if J is not needed)</span>
+                <span class="k">if</span> <span class="n">term</span><span class="o">.</span><span class="n">loss</span> <span class="o">==</span> <span class="s2">"linear"</span><span class="p">:</span>
+                    <span class="n">r_tilde</span><span class="p">,</span> <span class="n">J_tilde</span> <span class="o">=</span> <span class="n">r</span><span class="p">,</span> <span class="n">J</span>
+                <span class="k">elif</span> <span class="n">J</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">r_tilde</span><span class="p">,</span> <span class="n">J_tilde</span> <span class="o">=</span> <span class="n">_build_tilde_R_and_tilde_J</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">J</span><span class="p">,</span> <span class="n">rho_prime</span><span class="p">,</span> <span class="n">rho_double_prime</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="c1"># r~ does not depend on J: use a zero column to reuse the same formula</span>
+                    <span class="n">r_tilde</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">_build_tilde_R_and_tilde_J</span><span class="p">(</span>
+                        <span class="n">r</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">r</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">rho_prime</span><span class="p">,</span> <span class="n">rho_double_prime</span>
+                    <span class="p">)</span>
+                    <span class="n">J_tilde</span> <span class="o">=</span> <span class="kc">None</span>
+
+                <span class="c1"># Chain rule of the parametrization: J~ @ J_P</span>
+                <span class="k">if</span> <span class="n">J_tilde</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">jacobian_P</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">J_tilde</span> <span class="o">=</span> <span class="n">J_tilde</span> <span class="o">@</span> <span class="n">jacobian_P</span>
+
+                <span class="k">if</span> <span class="n">want_r</span><span class="p">:</span>
+                    <span class="n">stacked_residuals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">r_tilde</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+                <span class="k">if</span> <span class="n">want_J</span><span class="p">:</span>
+                    <span class="n">stacked_jacobians</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span> <span class="o">*</span> <span class="n">J_tilde</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">want_H</span><span class="p">:</span>
+                    <span class="n">hessian</span> <span class="o">=</span> <span class="n">hessian</span> <span class="o">+</span> <span class="n">weight</span> <span class="o">*</span> <span class="p">(</span><span class="n">J_tilde</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">J_tilde</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">want_g</span><span class="p">:</span>
+                    <span class="n">gradient</span> <span class="o">=</span> <span class="n">gradient</span> <span class="o">+</span> <span class="n">weight</span> <span class="o">*</span> <span class="p">(</span><span class="n">J_tilde</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">r_tilde</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">term</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"gH"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">want_g</span><span class="p">:</span>
+                <span class="n">g</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">term</span><span class="o">.</span><span class="n">g_func</span><span class="p">(</span><span class="n">term_parameters</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+                <span class="n">_check_shape</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The gradient of the term </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="p">(</span><span class="n">n_out</span><span class="p">,))</span>
+                <span class="k">if</span> <span class="n">jacobian_P</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">g</span> <span class="o">=</span> <span class="n">jacobian_P</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">g</span>
+                <span class="n">gradient</span> <span class="o">=</span> <span class="n">gradient</span> <span class="o">+</span> <span class="n">weight</span> <span class="o">*</span> <span class="n">g</span>
+            <span class="k">if</span> <span class="n">want_H</span><span class="p">:</span>
+                <span class="n">H</span> <span class="o">=</span> <span class="n">term</span><span class="o">.</span><span class="n">H_func</span><span class="p">(</span><span class="n">term_parameters</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">scipy</span><span class="o">.</span><span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">H</span><span class="p">):</span>
+                    <span class="n">H</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+                <span class="n">_check_shape</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The Hessian of the term </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="p">(</span><span class="n">n_out</span><span class="p">,</span> <span class="n">n_out</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">jacobian_P</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">H</span> <span class="o">=</span> <span class="n">jacobian_P</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">H</span> <span class="o">@</span> <span class="n">jacobian_P</span>
+                <span class="n">hessian</span> <span class="o">=</span> <span class="n">hessian</span> <span class="o">+</span> <span class="n">weight</span> <span class="o">*</span> <span class="n">H</span>
+
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown term type: </span><span class="si">{</span><span class="n">term</span><span class="o">.</span><span class="n">type</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="n">term_residuals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+        <span class="n">term_jacobians</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">J</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">want_c</span><span class="p">:</span>
+            <span class="n">term_costs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_compute_term_cost</span><span class="p">(</span><span class="n">term</span><span class="p">,</span> <span class="n">term_parameters</span><span class="p">,</span> <span class="n">rho</span><span class="p">))</span>
+
+    <span class="c1"># terms is non-empty and every term contributes to g and H: no scalar 0.0 left</span>
+    <span class="k">if</span> <span class="n">want_g</span><span class="p">:</span>
+        <span class="n">gradient</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">gradient</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">SystemEvaluation</span><span class="p">(</span>
+        <span class="n">residuals</span><span class="o">=</span><span class="n">numpy</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">stacked_residuals</span><span class="p">)</span> <span class="k">if</span> <span class="n">want_r</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">jacobian</span><span class="o">=</span><span class="n">_stack</span><span class="p">(</span><span class="n">stacked_jacobians</span><span class="p">)</span> <span class="k">if</span> <span class="n">want_J</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">gradient</span><span class="o">=</span><span class="n">gradient</span> <span class="k">if</span> <span class="n">want_g</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">hessian</span><span class="o">=</span><span class="n">hessian</span> <span class="k">if</span> <span class="n">want_H</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">cost</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">term</span><span class="o">.</span><span class="n">weight</span> <span class="o">*</span> <span class="n">c</span> <span class="k">for</span> <span class="n">term</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">terms</span><span class="p">,</span> <span class="n">term_costs</span><span class="p">)))</span> <span class="k">if</span> <span class="n">want_c</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">term_parameters</span><span class="o">=</span><span class="n">term_parameters</span><span class="p">,</span>
+        <span class="n">term_residuals</span><span class="o">=</span><span class="n">term_residuals</span> <span class="k">if</span> <span class="p">(</span><span class="n">want_r</span> <span class="ow">or</span> <span class="n">want_J</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">term_jacobians</span><span class="o">=</span><span class="n">term_jacobians</span> <span class="k">if</span> <span class="n">want_J</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">term_costs</span><span class="o">=</span><span class="n">term_costs</span> <span class="k">if</span> <span class="n">want_c</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026-2026, Artezaru.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.0.4.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

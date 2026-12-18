@@ -1,0 +1,36 @@
+﻿pysolvegn.SystemEvaluation
+==========================
+
+.. currentmodule:: pysolvegn
+
+.. autoclass:: SystemEvaluation
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~SystemEvaluation.__init__
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~SystemEvaluation.residuals
+      ~SystemEvaluation.jacobian
+      ~SystemEvaluation.gradient
+      ~SystemEvaluation.hessian
+      ~SystemEvaluation.cost
+      ~SystemEvaluation.term_parameters
+      ~SystemEvaluation.term_residuals
+      ~SystemEvaluation.term_jacobians
+      ~SystemEvaluation.term_costs
+   
+   

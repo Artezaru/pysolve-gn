@@ -117,6 +117,23 @@ Basic examples
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="This example shows how to evaluate, at any parameters, the quantities that pysolvegn.solve builds from a list of terms, with pysolvegn.evaluate:">
+
+.. only:: html
+
+  .. image:: /_gallery/images/thumb/sphx_glr_evaluate_the_system_thumb.png
+    :alt:
+
+  :doc:`/_gallery/evaluate_the_system`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Evaluate the system seen by the solver</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="This example compares the pure Gauss-Newton solver (default) with the optional Armijo line search (``line_search=True``) on a robust fit with the &quot;soft_l1&quot; loss function and many outliers.">
 
 .. only:: html
@@ -181,6 +198,7 @@ Basic examples
    /_gallery/study_optimization
    /_gallery/adding_regularization
    /_gallery/covariance_at_the_solution
+   /_gallery/evaluate_the_system
    /_gallery/line_search_soft_l1
    /_gallery/affine_parametrization
    /_gallery/batch_undistortion

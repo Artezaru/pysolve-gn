@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API Reference &#8212; pysolvegn 2.3.0 documentation</title>
+    <title>API Reference &#8212; pysolvegn 2.4.0 documentation</title>
   
   
   
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -38,12 +38,12 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=c3c8ae58"></script>
+    <script src="_static/documentation_options.js?v=4d935f96"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -128,7 +128,7 @@
   
   
   
-    <p class="title logo__title">pysolvegn 2.3.0 documentation</p>
+    <p class="title logo__title">pysolvegn 2.4.0 documentation</p>
   
 </a></div>
     
@@ -345,6 +345,10 @@
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/pysolvegn.CovarianceResult.html">pysolvegn.CovarianceResult</a></li>
 </ul>
 <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/pysolvegn.evaluate.html">pysolvegn.evaluate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="_autosummary/pysolvegn.SystemEvaluation.html">pysolvegn.SystemEvaluation</a></li>
+</ul>
+<ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/pysolvegn.solve_batch.html">pysolvegn.solve_batch</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/pysolvegn.BatchSolveResult.html">pysolvegn.BatchSolveResult</a></li>
 <li class="toctree-l1"><a class="reference internal" href="_autosummary/pysolvegn.BatchTerm.html">pysolvegn.BatchTerm</a></li>
@@ -442,17 +446,18 @@
 <li><p><a class="reference internal" href="#implemented-regularizations" id="id8">Implemented Regularizations</a></p></li>
 <li><p><a class="reference internal" href="#additional-utilities" id="id9">Additional Utilities</a></p></li>
 <li><p><a class="reference internal" href="#covariance-of-the-solution" id="id10">Covariance of the solution</a></p></li>
+<li><p><a class="reference internal" href="#evaluation-of-the-system" id="id11">Evaluation of the system</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#batch-of-independent-problems" id="id11">Batch of independent problems</a></p>
+<li><p><a class="reference internal" href="#batch-of-independent-problems" id="id12">Batch of independent problems</a></p>
 <ul>
-<li><p><a class="reference internal" href="#id1" id="id12">Solver</a></p></li>
-<li><p><a class="reference internal" href="#id2" id="id13">Implemented Parametrizations</a></p></li>
-<li><p><a class="reference internal" href="#id3" id="id14">Implemented Regularizations</a></p></li>
-<li><p><a class="reference internal" href="#id4" id="id15">Additional Utilities</a></p></li>
+<li><p><a class="reference internal" href="#id1" id="id13">Solver</a></p></li>
+<li><p><a class="reference internal" href="#id2" id="id14">Implemented Parametrizations</a></p></li>
+<li><p><a class="reference internal" href="#id3" id="id15">Implemented Regularizations</a></p></li>
+<li><p><a class="reference internal" href="#id4" id="id16">Additional Utilities</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#robust-loss-functions" id="id16">Robust loss functions</a></p></li>
+<li><p><a class="reference internal" href="#robust-loss-functions" id="id17">Robust loss functions</a></p></li>
 </ul>
 </nav>
 <p>This section contains a detailed description of the functions
@@ -576,6 +581,28 @@ measures (the noisy terms) propagated through all the terms (a regularization re
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="_autosummary/pysolvegn.CovarianceResult.html#pysolvegn.CovarianceResult" title="pysolvegn.CovarianceResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CovarianceResult</span></code></a>(covariance, blocks, ...)</p></td>
 <td><p>The covariance of the parameters at the solution of a least squares problem, returned by <a class="reference internal" href="_autosummary/pysolvegn.compute_covariance.html#pysolvegn.compute_covariance" title="pysolvegn.compute_covariance"><code class="xref py py-func docutils literal notranslate"><span class="pre">compute_covariance()</span></code></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="evaluation-of-the-system">
+<h3><a class="toc-backref" href="#table-of-contents" role="doc-backlink">Evaluation of the system</a><a class="headerlink" href="#evaluation-of-the-system" title="Link to this heading">#</a></h3>
+<p>The quantities that the solver builds from the terms, evaluated at any parameters, with the
+weights, the robust losses and the chain rule of the parametrization applied as in
+<a class="reference internal" href="_autosummary/pysolvegn.solve.html#pysolvegn.solve" title="pysolvegn.solve"><code class="xref py py-func docutils literal notranslate"><span class="pre">solve()</span></code></a>: the stacked residuals <span class="math notranslate nohighlight">\(\mathbf{r} = [\sqrt{w_i} \tilde{\mathbf{r}}_i]_i\)</span>
+and Jacobian <span class="math notranslate nohighlight">\(\mathbf{J}\)</span> (<code class="docutils literal notranslate"><span class="pre">rJ</span></code> terms only), the gradient <span class="math notranslate nohighlight">\(\mathbf{g}\)</span>, the
+Gauss-Newton Hessian <span class="math notranslate nohighlight">\(\mathbf{H}\)</span> and the cost <span class="math notranslate nohighlight">\(C\)</span>, with
+<span class="math notranslate nohighlight">\(\mathbf{J}^T \mathbf{r} = \mathbf{g}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{J}^T \mathbf{J} = \mathbf{H}\)</span>.
+The requested quantities are selected by a string of characters among <code class="docutils literal notranslate"><span class="pre">&quot;rJgHc&quot;</span></code>.
+Only <a class="reference internal" href="_autosummary/pysolvegn.Term.html#pysolvegn.Term" title="pysolvegn.Term"><code class="xref py py-class docutils literal notranslate"><span class="pre">Term</span></code></a> objects are supported (not <a class="reference internal" href="_autosummary/pysolvegn.BatchTerm.html#pysolvegn.BatchTerm" title="pysolvegn.BatchTerm"><code class="xref py py-class docutils literal notranslate"><span class="pre">BatchTerm</span></code></a>).</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="_autosummary/pysolvegn.evaluate.html#pysolvegn.evaluate" title="pysolvegn.evaluate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">evaluate</span></code></a>(terms, parameters[, operators, ...])</p></td>
+<td><p>Evaluate the quantities of the weighted sum of terms at given input parameters <span class="math notranslate nohighlight">\(\mathbf{p}_{in}\)</span>, exactly as the solver sees them.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="_autosummary/pysolvegn.SystemEvaluation.html#pysolvegn.SystemEvaluation" title="pysolvegn.SystemEvaluation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SystemEvaluation</span></code></a>(residuals, jacobian, ...)</p></td>
+<td><p>Quantities of a weighted sum of terms evaluated by <a class="reference internal" href="_autosummary/pysolvegn.evaluate.html#pysolvegn.evaluate" title="pysolvegn.evaluate"><code class="xref py py-func docutils literal notranslate"><span class="pre">evaluate()</span></code></a> at given input parameters <span class="math notranslate nohighlight">\(\mathbf{p}_{in}\)</span>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -793,6 +820,7 @@ or custom, by <span class="math notranslate nohighlight">\(\rho_C(x) = C^2 \rho(
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#implemented-regularizations">Implemented Regularizations</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#additional-utilities">Additional Utilities</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#covariance-of-the-solution">Covariance of the solution</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#evaluation-of-the-system">Evaluation of the system</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#batch-of-independent-problems">Batch of independent problems</a><ul class="nav section-nav flex-column">
@@ -828,8 +856,8 @@ or custom, by <span class="math notranslate nohighlight">\(\rho_C(x) = C^2 \rho(
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -862,7 +890,7 @@ or custom, by <span class="math notranslate nohighlight">\(\rho_C(x) = C^2 \rho(
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Robust fitting with and without line search &#8212; pysolvegn 2.3.0 documentation</title>
+    <title>Robust fitting with and without line search &#8212; pysolvegn 2.4.0 documentation</title>
   
   
   
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -38,12 +38,12 @@
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=c3c8ae58"></script>
+    <script src="../_static/documentation_options.js?v=4d935f96"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -56,7 +56,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Camera calibration with affine parametrization" href="affine_parametrization.html" />
-    <link rel="prev" title="Covariance of the solution (curve fitting)" href="covariance_at_the_solution.html" />
+    <link rel="prev" title="Evaluate the system seen by the solver" href="evaluate_the_system.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -128,7 +128,7 @@
   
   
   
-    <p class="title logo__title">pysolvegn 2.3.0 documentation</p>
+    <p class="title logo__title">pysolvegn 2.4.0 documentation</p>
   
 </a></div>
     
@@ -324,6 +324,7 @@
 <li class="toctree-l1"><a class="reference internal" href="study_optimization.html">Study of camera calibration optimization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="adding_regularization.html">Adding regularization (curve fitting)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="covariance_at_the_solution.html">Covariance of the solution (curve fitting)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="evaluate_the_system.html">Evaluate the system seen by the solver</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Robust fitting with and without line search</a></li>
 <li class="toctree-l1"><a class="reference internal" href="affine_parametrization.html">Camera calibration with affine parametrization</a></li>
 <li class="toctree-l1"><a class="reference internal" href="batch_undistortion.html">Undistortion of image points with a batch solver</a></li>
@@ -503,11 +504,11 @@ warnings of this run.</p>
 </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">cost       : </span><span class="si">{</span><a class="sphx-glr-backref-module-pysolvegn sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_autosummary/pysolvegn.SolveResult.html#pysolvegn.SolveResult" title="pysolvegn.SolveResult"><span class="n">result</span></a><span class="o">.</span><span class="n">cost</span><span class="si">:</span><span class="s2">.6g</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>--- Pure Gauss-Newton
-success    : False
-message    : [max_iteration] Maximum number of iterations reached: 50.
-iterations : 50 (0 rejected trial steps)
-parameters : [-2.940619e-36  3.222747e+01] (true: [2.5 0.5])
-cost       : 1.21762e+06
+success    : True
+message    : [xtol] Convergence achieved: ||Δp|| &lt; xtol * (xtol + ||p||) with xtol = 1e-12.
+iterations : 3 (0 rejected trial steps)
+parameters : [1.046577e-23 2.264349e+01] (true: [2.5 0.5])
+cost       : 1.72868e+06
 --- With line search
 success    : True
 message    : [ftol] Convergence achieved: 0 &lt;= F_previous - F &lt; ftol * F with ftol = 1e-12.
@@ -611,12 +612,12 @@ Levenberg-Marquardt (<code class="docutils literal notranslate"><span class="pre
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Method                  success=True   good fit   median iterations
-Pure Gauss-Newton               5/40       0/40                   -
+Pure Gauss-Newton               7/40       0/40                   -
 With line search               40/40      40/40                   8
 Levenberg-Marquardt            40/40      40/40                   9
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.405 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.305 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-docs-source-gallery-line-search-soft-l1-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/1b31683543e4104f1f7a2800186c9a48/line_search_soft_l1.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">line_search_soft_l1.ipynb</span></code></a></p>
@@ -643,12 +644,12 @@ Levenberg-Marquardt            40/40      40/40                   9
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="covariance_at_the_solution.html"
+       href="evaluate_the_system.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Covariance of the solution (curve fitting)</p>
+        <p class="prev-next-title">Evaluate the system seen by the solver</p>
       </div>
     </a>
     <a class="right-next"
@@ -710,8 +711,8 @@ Levenberg-Marquardt            40/40      40/40                   9
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -744,7 +745,7 @@ Levenberg-Marquardt            40/40      40/40                   9
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
