@@ -116,8 +116,8 @@ class Term(object):
         The function should take as inputs the parameters
         (1D array-like with shape ``(n_parameters,)``) and return the Jacobian matrix as a 2D array-like
         with shape ``(n_residuals, n_parameters)`` representing each
-        :math:`\mathbf{J}_{i,(j,l)}(\mathbf{p}) = \frac{\partial \mathbf{r}_{i,j}}{\partial \mathbf{p}_l}` where :math:`j=0,...,n_{r_i}-1}`
-        and :math:`l=0,...,n_{p}-1}`.
+        :math:`\mathbf{J}_{i,(j,l)}(\mathbf{p}) = \frac{\partial \mathbf{r}_{i,j}}{\partial \mathbf{p}_l}` where :math:`j=0,...,n_{{r_i}-1}`
+        and :math:`l={0,...,n_{p}-1}`.
         Can be numericallty computed using ``finite_difference`` argument.
 
     gradient_func: Optional[Callable] (default=None)

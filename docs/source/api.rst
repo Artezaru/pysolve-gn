@@ -105,6 +105,24 @@ measures (the noisy terms) propagated through all the terms (a regularization re
    compute_covariance
    CovarianceResult
 
+Evaluation of the system
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+The quantities that the solver builds from the terms, evaluated at any parameters, with the
+weights, the robust losses and the chain rule of the parametrization applied as in
+:func:`solve`: the stacked residuals :math:`\mathbf{r} = [\sqrt{w_i} \tilde{\mathbf{r}}_i]_i`
+and Jacobian :math:`\mathbf{J}` (``rJ`` terms only), the gradient :math:`\mathbf{g}`, the
+Gauss-Newton Hessian :math:`\mathbf{H}` and the cost :math:`C`, with
+:math:`\mathbf{J}^T \mathbf{r} = \mathbf{g}` and :math:`\mathbf{J}^T \mathbf{J} = \mathbf{H}`.
+The requested quantities are selected by a string of characters among ``"rJgHc"``.
+Only :class:`Term` objects are supported (not :class:`BatchTerm`).
+
+.. autosummary::
+   :toctree: _autosummary
+
+   evaluate
+   SystemEvaluation
+
 
 Batch of independent problems
 -----------------------------
