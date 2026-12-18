@@ -18,7 +18,7 @@
 .. _sphx_glr_.._.._docs_source__gallery_covariance_at_the_solution.py:
 
 
-.. _sphx_glr__gallery_covariance_of_the_solution.py:
+.. _sphx_glr__gallery_covariance_at_the_solution.py:
 
 Covariance of the solution (curve fitting)
 ==========================================
@@ -297,7 +297,7 @@ covariance is :math:`\mathbf{H}^{-1} \mathbf{J}^T \text{diag}(\sigma_j^2) \mathb
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.730 seconds)
+   **Total running time of the script:** (0 minutes 3.263 seconds)
 
 
 .. _sphx_glr_download_.._.._docs_source__gallery_covariance_at_the_solution.py:

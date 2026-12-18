@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:03.022** total execution time for 9 files **from _gallery**:
+**00:05.592** total execution time for 9 files **from _gallery**:
 
 .. container::
 
@@ -33,29 +33,29 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr__gallery_covariance_at_the_solution.py` (``covariance_at_the_solution.py``)
-     - 00:01.730
+     - 00:03.263
      - 0.0
    * - :ref:`sphx_glr__gallery_evaluate_the_system.py` (``evaluate_the_system.py``)
-     - 00:00.341
+     - 00:00.634
      - 0.0
    * - :ref:`sphx_glr__gallery_line_search_soft_l1.py` (``line_search_soft_l1.py``)
-     - 00:00.305
-     - 0.0
-   * - :ref:`sphx_glr__gallery_batch_undistortion.py` (``batch_undistortion.py``)
-     - 00:00.242
+     - 00:00.566
      - 0.0
    * - :ref:`sphx_glr__gallery_L_curve_analysis.py` (``L_curve_analysis.py``)
-     - 00:00.237
+     - 00:00.427
+     - 0.0
+   * - :ref:`sphx_glr__gallery_batch_undistortion.py` (``batch_undistortion.py``)
+     - 00:00.424
      - 0.0
    * - :ref:`sphx_glr__gallery_affine_parametrization.py` (``affine_parametrization.py``)
-     - 00:00.057
+     - 00:00.099
      - 0.0
    * - :ref:`sphx_glr__gallery_adding_regularization.py` (``adding_regularization.py``)
-     - 00:00.054
+     - 00:00.089
      - 0.0
    * - :ref:`sphx_glr__gallery_curve_fitting.py` (``curve_fitting.py``)
-     - 00:00.048
+     - 00:00.078
      - 0.0
    * - :ref:`sphx_glr__gallery_study_optimization.py` (``study_optimization.py``)
-     - 00:00.008
+     - 00:00.012
      - 0.0

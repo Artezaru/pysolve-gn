@@ -1,5 +1,5 @@
 """
-.. _sphx_glr__gallery_covariance_of_the_solution.py:
+.. _sphx_glr__gallery_covariance_at_the_solution.py:
 
 Covariance of the solution (curve fitting)
 ==========================================

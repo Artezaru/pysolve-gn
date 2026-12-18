@@ -153,8 +153,8 @@ consistent with the system of the solver:
 
  .. code-block:: none
 
-    |J^T r - g|  = 7.105427357601002e-15
-    |J^T J - H|  = 1.8189894035458565e-12
+    |J^T r - g|  = 1.0658141036401503e-14
+    |J^T J - H|  = 9.094947017729282e-13
 
 
 
@@ -220,7 +220,7 @@ the residuals only (no Jacobian).
 
     Gradient            : [-13.775077   8.940436]
     Finite differences  : [-13.775077   8.940436]
-    0.5 |r|^2 = 9.485307173868527  C = 17.810687349517995
+    0.5 |r|^2 = 9.485307173868495  C = 17.810687349517995
 
 
 
@@ -255,8 +255,8 @@ Hessian gives the conditioning of the problem.
 
     Solution            : [2.467765 0.505877]
     Cost (solver)       : 6.4048554118407885  Cost (evaluate): 6.4048554118407885
-    Gradient            : [-1.598721e-14 -1.554312e-14]
-    Condition number of H: 353.4270528686194
+    Gradient            : [-1.598721e-14 -8.437695e-15]
+    Condition number of H: 353.4270528686199
 
 
 
@@ -399,7 +399,7 @@ A ``gH`` term has no residuals: only ``"g"``, ``"H"`` and ``"c"`` can be request
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.341 seconds)
+   **Total running time of the script:** (0 minutes 0.634 seconds)
 
 
 .. _sphx_glr_download_.._.._docs_source__gallery_evaluate_the_system.py:

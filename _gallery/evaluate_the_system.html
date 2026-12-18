@@ -472,8 +472,8 @@ consistent with the system of the solver:</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">|J^T r - g|  =</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><a class="sphx-glr-backref-module-pysolvegn sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_autosummary/pysolvegn.SystemEvaluation.html#pysolvegn.SystemEvaluation" title="pysolvegn.SystemEvaluation"><span class="n">system</span></a><span class="o">.</span><span class="n">jacobian</span><span class="o">.</span><span class="n">T</span> <span class="o">&#64;</span> <a class="sphx-glr-backref-module-pysolvegn sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_autosummary/pysolvegn.SystemEvaluation.html#pysolvegn.SystemEvaluation" title="pysolvegn.SystemEvaluation"><span class="n">system</span></a><span class="o">.</span><span class="n">residuals</span> <span class="o">-</span> <a class="sphx-glr-backref-module-pysolvegn sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_autosummary/pysolvegn.SystemEvaluation.html#pysolvegn.SystemEvaluation" title="pysolvegn.SystemEvaluation"><span class="n">system</span></a><span class="o">.</span><span class="n">gradient</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">|J^T J - H|  =</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><a class="sphx-glr-backref-module-pysolvegn sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_autosummary/pysolvegn.SystemEvaluation.html#pysolvegn.SystemEvaluation" title="pysolvegn.SystemEvaluation"><span class="n">system</span></a><span class="o">.</span><span class="n">jacobian</span><span class="o">.</span><span class="n">T</span> <span class="o">&#64;</span> <a class="sphx-glr-backref-module-pysolvegn sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_autosummary/pysolvegn.SystemEvaluation.html#pysolvegn.SystemEvaluation" title="pysolvegn.SystemEvaluation"><span class="n">system</span></a><span class="o">.</span><span class="n">jacobian</span> <span class="o">-</span> <a class="sphx-glr-backref-module-pysolvegn sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../_autosummary/pysolvegn.SystemEvaluation.html#pysolvegn.SystemEvaluation" title="pysolvegn.SystemEvaluation"><span class="n">system</span></a><span class="o">.</span><span class="n">hessian</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="p">)</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>|J^T r - g|  = 7.105427357601002e-15
-|J^T J - H|  = 1.8189894035458565e-12
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>|J^T r - g|  = 1.0658141036401503e-14
+|J^T J - H|  = 9.094947017729282e-13
 </pre></div>
 </div>
 <p>The raw residuals and Jacobians of each term (without weight, loss nor parametrization)
@@ -502,7 +502,7 @@ the residuals only (no Jacobian).</p>
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Gradient            : [-13.775077   8.940436]
 Finite differences  : [-13.775077   8.940436]
-0.5 |r|^2 = 9.485307173868527  C = 17.810687349517995
+0.5 |r|^2 = 9.485307173868495  C = 17.810687349517995
 </pre></div>
 </div>
 </section>
@@ -519,8 +519,8 @@ Hessian gives the conditioning of the problem.</p>
 </span></pre></div></div>
 <div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Solution            : [2.467765 0.505877]
 Cost (solver)       : 6.4048554118407885  Cost (evaluate): 6.4048554118407885
-Gradient            : [-1.598721e-14 -1.554312e-14]
-Condition number of H: 353.4270528686194
+Gradient            : [-1.598721e-14 -8.437695e-15]
+Condition number of H: 353.4270528686199
 </pre></div>
 </div>
 </section>
@@ -600,7 +600,7 @@ ValueError: The stacked residuals 'r' and Jacobian 'J' are only defined for 'rJ'
 <p><a class="reference internal" href="../_autosummary/pysolvegn.evaluate.html#pysolvegn.evaluate" title="pysolvegn.evaluate"><code class="xref py py-func docutils literal notranslate"><span class="pre">pysolvegn.evaluate()</span></code></a> accepts <a class="reference internal" href="../_autosummary/pysolvegn.Term.html#pysolvegn.Term" title="pysolvegn.Term"><code class="xref py py-class docutils literal notranslate"><span class="pre">pysolvegn.Term</span></code></a> objects only, not
 <a class="reference internal" href="../_autosummary/pysolvegn.BatchTerm.html#pysolvegn.BatchTerm" title="pysolvegn.BatchTerm"><code class="xref py py-class docutils literal notranslate"><span class="pre">pysolvegn.BatchTerm</span></code></a> objects.</p>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.341 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.634 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-docs-source-gallery-evaluate-the-system-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../_downloads/9c334263da5597bca636abfdc4f7dd73/evaluate_the_system.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">evaluate_the_system.ipynb</span></code></a></p>
